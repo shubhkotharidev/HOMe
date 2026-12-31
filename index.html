@@ -1,0 +1,255 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>House of Media</title>
+<meta name="claude:search" content="A website for House of Media, a social media marketing brand. It starts as a full-screen blue door that swings open on click to show the site.">
+<link rel="icon" href="logo.webp">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Archivo+Black&family=Inter:wght@500;600&family=Space+Mono:wght@700&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:#e5e5dc;color:#223660;font:18px/1.6 "Special Elite",monospace}body.shut{overflow:hidden;height:100vh}
+#door{position:fixed;inset:0;z-index:10;perspective:1800px;border:solid #f4f3ec;border-width:14px 14px 0;background:radial-gradient(circle,#fff6d8,#f0c478);transition:opacity .6s}
+#slab{position:absolute;inset:0;width:100%;border:0;cursor:pointer;font:inherit;transform-origin:left;backface-visibility:hidden;transition:transform 1.5s cubic-bezier(.6,0,.3,1);display:grid;grid-template-rows:1.1fr auto 1fr;gap:3vh;padding:4vh 8vw;background:linear-gradient(100deg,#6a8fe0,#4f78d1 45%,#3b5ca8);box-shadow:inset 0 0 0 3px #2b4374,inset 0 0 80px #0004}
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:5vw;min-height:0}
+.panels i{border:10px solid;border-color:#33508f #86a5ea #86a5ea #33508f;box-shadow:inset 0 0 0 14px #4a71c6,inset 0 0 30px 14px #0003}
+.plaque{justify-self:center;background:#e5e5dc;padding:18px 28px;border-radius:8px;box-shadow:0 8px 20px #0006,inset 0 0 0 3px #b79a55;display:grid;justify-items:center;gap:8px;color:#223660}
+.plaque img{width:min(52vw,330px)}
+.knob{position:absolute;right:3vw;top:52%;width:clamp(26px,3.5vw,54px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c0,#c9a24b 45%,#6f5520);box-shadow:4px 8px 12px #0007}
+#slab:focus-visible .plaque{outline:4px solid #fff;outline-offset:5px}
+.open #slab{transform:rotateY(105deg)}#door.gone{opacity:0;visibility:hidden;transition:opacity .6s,visibility 0s .6s}
+nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:16px 5vw}nav img{height:64px}
+#burger{position:fixed;top:20px;right:5vw;z-index:6;width:54px;height:54px;border:0;border-radius:50%;background:#4f78d1;cursor:pointer;display:grid;place-content:center;gap:5px}
+#burger i{display:block;width:24px;height:3px;background:#fff;border-radius:2px;transition:transform .3s,opacity .3s}
+#burger[aria-expanded=true] i:nth-child(1){transform:translateY(8px) rotate(45deg)}#burger[aria-expanded=true] i:nth-child(2){opacity:0}#burger[aria-expanded=true] i:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+#menu{position:fixed;top:0;right:0;bottom:0;z-index:5;width:min(360px,100%);background:#4f78d1;padding:110px 36px;display:flex;flex-direction:column;gap:14px;box-shadow:-20px 0 50px #0004;transform:translateX(110%);visibility:hidden;transition:transform .4s,visibility .4s}
+#menu.show{transform:none;visibility:visible}
+#menu a{color:#fff;text-decoration:none;font:36px "DM Serif Display",serif;border-bottom:1px solid #fff5;padding-bottom:10px}
+#burger[aria-expanded=true]{background:#223660}
+section{padding:80px 5vw;max-width:1100px;margin:auto}
+.hero{text-align:center;padding-top:12vh;padding-bottom:12vh}
+h1,h2{font-family:"DM Serif Display",serif;color:#4f78d1;line-height:1.05;font-weight:400}
+h1{font-size:clamp(46px,8vw,104px);margin-bottom:24px}h2{font-size:clamp(36px,5vw,60px);margin-bottom:28px}
+.btn{display:inline-block;background:#4f78d1;color:#fff;padding:12px 26px;border-radius:40px;text-decoration:none;margin-top:28px}
+.cards{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.cards li{background:#f4f3ec;border:2px solid #223660;border-radius:18px;padding:28px;box-shadow:5px 6px 0 #223660}
+.steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px}
+.steps li{counter-increment:s;border-top:3px dashed #4f78d1;padding-top:16px}.steps li:before{content:"0" counter(s);color:#4f78d1;font-size:28px}
+.steps h3{font:30px "DM Serif Display",serif}
+footer{background:#4f78d1;color:#fff;text-align:center;padding:80px 5vw}footer h2,footer a{color:#fff}
+.hero{max-width:1500px;display:grid;grid-template-columns:1fr 2.4fr 1fr;align-items:center;gap:2vw;padding:3vh 3vw 6vh}
+.hero h1{font-size:clamp(46px,6vw,92px)}.gal{width:100%;max-height:80vh;object-fit:contain}
+@media (max-width:760px){.hero{grid-template-columns:1fr 1fr;padding-top:6vh}.hero>div{grid-column:1/-1;grid-row:1}.gal{max-height:48vh}}
+.half{display:none}
+@media (min-width:761px){
+#slab,.open #slab{display:block;padding:0;background:none;box-shadow:none;transform:none;backface-visibility:visible;perspective:1800px}
+#slab>.panels,#slab>.knob{display:none}
+.half{display:grid;grid-template-rows:1.3fr 1fr;gap:5vh;padding:6vh 4vw;position:absolute;top:0;bottom:0;width:50%;backface-visibility:hidden;transition:transform 1.5s cubic-bezier(.6,0,.3,1);background:linear-gradient(100deg,#6a8fe0,#4f78d1 45%,#3b5ca8);box-shadow:inset 0 0 0 3px #2b4374,inset 0 0 70px #0004}
+.half .panels{grid-template-columns:1fr}
+.half.l{left:0;transform-origin:left}.half.r{right:0;transform-origin:right}
+.half .knob{top:70%}.half.l .knob{right:1.6vw}.half.r .knob{left:1.6vw;right:auto}
+.open .half.l{transform:rotateY(105deg)}.open .half.r{transform:rotateY(-105deg)}
+.plaque{position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:2;transition:opacity .4s}
+.open .plaque{opacity:0}}
+#burger{box-shadow:0 0 0 3px #f4f3ec}
+#process{max-width:none;background:#4f78d1 radial-gradient(#ffffff26 1.5px,transparent 2px) 0 0/26px 26px;text-align:center;overflow:hidden}
+#process>h2{color:#f4f3ec;margin-bottom:6px}.sub{color:#fff}
+.story{list-style:none;position:relative;max-width:980px;margin:60px auto 0;--p:0}
+.story:before,.story:after{content:"";position:absolute;top:0;left:50%;width:6px;margin-left:-3px;border-radius:6px}
+.story:before{bottom:0;background:repeating-linear-gradient(#ffffff66 0 10px,#0000 10px 20px)}
+.story:after{height:calc(var(--p)*100%);background:#ffd25a}
+.story li{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:center;margin-bottom:70px}
+.story li:nth-child(even) figure{order:2}
+.pin{position:absolute;z-index:1;left:50%;top:50%;translate:-50% -50%;width:54px;height:54px;border-radius:50%;background:#f4f3ec;border:4px solid #223660;display:grid;place-content:center;font:26px "DM Serif Display",serif;transition:.5s}
+.on .pin{background:#ffd25a;scale:1.15}
+.story figure,.story article{transition:opacity .7s,translate .7s cubic-bezier(.3,1.5,.5,1),rotate .7s}
+.story figure{background:#e5e5dc;border-radius:200px 200px 24px 24px;padding:36px 24px 16px;border:3px solid #223660;box-shadow:8px 10px 0 #223660}
+.story svg{display:block;width:100%}
+.story article{background:#f4f3ec;border:3px solid #223660;border-radius:24px;padding:30px 26px;text-align:left;box-shadow:8px 10px 0 #223660;rotate:1.5deg}
+.story li:nth-child(even) article{rotate:-1.5deg}
+.story article:before{content:"";position:absolute;width:90px;height:24px;background:#ffd25acc;margin:-42px 0 0 30px;rotate:-4deg}
+.story em{display:block;color:#4f78d1;font:italic 22px "DM Serif Display",serif}.story small{display:block;margin-top:12px;font-size:14px}
+.story h3{font:clamp(34px,4vw,52px)/1.1 "DM Serif Display",serif;margin:4px 0 8px}
+.js li:not(.on) figure{opacity:0;translate:-60px 30px}.js li:not(.on) article{opacity:0;translate:60px 30px}
+.js li:nth-child(even):not(.on) figure{translate:60px 30px}.js li:nth-child(even):not(.on) article{translate:-60px 30px}
+.bob{animation:bob 2.4s ease-in-out infinite alternate}.late{animation-delay:-1.2s}@keyframes bob{to{translate:0 -7px}}
+@media (max-width:760px){.story:before,.story:after{left:25px}.story li{grid-template-columns:1fr;gap:22px;padding-left:66px}.story li:nth-child(even) figure{order:0}
+.pin{left:25px;top:40px;width:46px;height:46px}.js li:not(.on) figure,.js li:not(.on) article{translate:0 40px}}
+.story{max-width:740px;margin-top:44px}.story li{gap:74px;margin-bottom:44px}
+.story figure{padding:22px 18px 10px;width:100%;max-width:260px;justify-self:end}.story li:nth-child(even) figure{justify-self:start}
+.story article{padding:20px 18px;width:100%;max-width:320px;border-radius:18px}.story li:nth-child(even) article{justify-self:end}
+.story article p{font-size:15px}.story em{font-size:18px}.story h3{font-size:clamp(28px,3vw,36px)}.story small{font-size:12px;margin-top:8px}
+.pin{width:44px;height:44px;font-size:21px}
+@media (max-width:760px){.story li{gap:18px;padding-left:60px}.story figure,.story li:nth-child(even) figure,.story article,.story li:nth-child(even) article{justify-self:start;max-width:270px}.pin{width:40px;height:40px}}
+#work{max-width:none;text-align:center;overflow:hidden;--w:clamp(150px,20vw,240px)}#work>h2{margin-bottom:6px}
+#stage3d{height:calc(var(--w)*16/9 + 90px);perspective:1400px;display:grid;place-items:center;touch-action:pan-y;cursor:grab;user-select:none}
+#stage3d:active{cursor:grabbing}
+#drum{position:relative;width:var(--w);height:calc(var(--w)*16/9);transform-style:preserve-3d}
+.slide{position:absolute;inset:0;border-radius:20px;overflow:hidden;border:4px solid #223660;backface-visibility:hidden;display:grid;place-items:center;color:#fff;font:30px "DM Serif Display",serif}
+.slide img,.slide video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ctl{display:flex;justify-content:center;gap:12px}.ctl button{font:inherit;border:0;border-radius:40px;background:#4f78d1;color:#fff;min-width:48px;height:48px;padding:0 18px;cursor:pointer}
+.story{max-width:900px}.story li{gap:180px;margin-bottom:96px}
+@media (max-width:760px){.story li{gap:30px;padding-left:82px;margin-bottom:80px}}
+#services{max-width:1200px}
+.rooms{display:flex;gap:16px;height:520px}
+.acc{display:flex;flex:0 0 82px;min-width:0;overflow:hidden;border:2px solid #223660;border-radius:28px;background:#f4f3ec;box-shadow:4px 5px 0 #223660;transition:flex .7s cubic-bezier(.7,0,.2,1),background .4s,box-shadow .4s}
+.acc.open{flex:1 1 0;box-shadow:10px 12px 0 #223660}
+.acc>button{flex:0 0 78px;display:flex;flex-direction:column;align-items:center;gap:36px;padding:30px 0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+.acc b{writing-mode:vertical-rl;rotate:180deg;font:28px "DM Serif Display",serif}
+.acc .body{flex:1;min-width:0;display:flex;align-items:center;border-left:2px solid #0000;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.acc.open .body{opacity:1;visibility:visible;border-color:#ffffff55;transition:opacity .5s .4s,visibility 0s .4s}
+.body>div{min-width:min(520px,60vw);padding:30px 44px}
+.acc small{font-size:13px;letter-spacing:.2em;text-transform:uppercase}
+.acc h3{font:clamp(32px,4vw,54px)/1.05 "DM Serif Display",serif;margin:18px 0 28px;max-width:12em}
+.acc ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:16px 28px;font-size:16px}.acc ul li:before{content:"✦ "}
+.acc.open:nth-child(1){background:#4f78d1;color:#fff}.acc.open:nth-child(2){background:#ff9fc4}.acc.open:nth-child(3){background:#223660;color:#fff;box-shadow:10px 12px 0 #7d9de0}.acc.open:nth-child(4){background:#cbd7f2}
+@media (max-width:760px){.rooms{flex-direction:column;height:auto}
+.acc,.acc.open{flex:none;flex-direction:column;border-radius:22px}
+.acc>button{flex:none;flex-direction:row;gap:18px;padding:18px 22px}.acc b{writing-mode:horizontal-tb;rotate:none;font-size:24px}
+.acc .body{flex:none;height:0;border:0}.acc.open .body{height:auto}
+.body>div{min-width:0;width:100%;padding:4px 22px 28px;text-align:left}.acc h3{margin:10px 0 18px}.acc ul{grid-template-columns:1fr}}
+#reviews{max-width:1200px;text-align:center}
+.track{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 12px 26px;scrollbar-width:none;text-align:left}
+.rev{flex:0 0 min(430px,86%);scroll-snap-align:start;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:24px 26px;border:2px solid #223660;border-radius:22px;background:#dcff57;box-shadow:6px 7px 0 #223660;rotate:-1deg}
+.rev:nth-child(3n+2){background:#ff9fc4;rotate:.6deg;box-shadow:6px 7px 0 #4f78d1}.rev:nth-child(3n){background:#cbd7f2;rotate:1deg}
+.rev blockquote{font-size:16px;line-height:1.55;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+.more{font:inherit;font-size:15px;background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer}
+.who{display:flex;align-items:center;gap:12px;margin-top:auto;line-height:1.3}.who img{width:52px;height:52px;border-radius:50%;border:2px solid #223660;background:#fff}.who small{display:block;font-size:13px}
+#pop{margin:auto;width:min(560px,92vw);max-height:85vh;overflow:auto;border:2px solid #223660;border-radius:22px;padding:56px 32px 30px;color:#223660;box-shadow:8px 9px 0 #223660}
+#pop::backdrop{background:#223660b3}#pop blockquote{margin-bottom:22px}
+#pop .x{position:absolute;top:12px;right:14px;width:38px;height:38px;border-radius:50%;border:2px solid #223660;background:#fff;color:#223660;font:24px/1 sans-serif;cursor:pointer}
+#pop{padding:0}#popBody{padding:56px 32px 30px}
+#services .acc{background:#f6f3ea;color:#111118;border-color:#111118;box-shadow:4px 5px 0 #111118;font-family:Inter,sans-serif}
+#services .acc.open{box-shadow:14px 15px 0 #111118}
+#services .acc.open:nth-child(1){background:#5358d8;color:#fff}#services .acc.open:nth-child(2){background:#ff8fc7}
+#services .acc.open:nth-child(3){background:#dcff57}#services .acc.open:nth-child(4){background:#dcdef8}
+#services .acc b,#services .acc h3{font-family:"Archivo Black",sans-serif;font-weight:400}
+#services .acc span,#services .acc small{font-family:"Space Mono",monospace;font-weight:700}
+#services .acc ul{font-weight:600;justify-content:start;grid-template-columns:repeat(2,max-content)}
+@media (max-width:760px){#services .acc ul{grid-template-columns:1fr}}
+/* smooth room switching */
+#services .acc{--t:.8s cubic-bezier(.65,0,.25,1);transition:flex-grow var(--t),background-color var(--t),color var(--t),box-shadow var(--t)}
+#services .acc .body{transition:opacity .25s,visibility .25s,max-height var(--t)}
+#services .acc.open .body{transition:opacity .45s .35s,visibility 0s,max-height var(--t)}
+#services .body>div{transform:translateX(-24px);transition:transform .5s}
+#services .acc.open .body>div{transform:none;transition:transform .7s .3s cubic-bezier(.2,.8,.2,1)}
+@media (min-width:761px){
+#services .rooms{container-type:inline-size}
+#services .acc{flex:0 0 82px}#services .acc.open{flex:1 0 82px}
+#services .body>div{flex:none;min-width:0;width:calc(100cqw - 376px)}}
+@media (max-width:760px){
+#services .acc .body,#services .acc.open .body{height:auto;overflow:hidden;align-items:flex-start;max-height:0}
+#services .acc.open .body{max-height:640px}
+#services .body>div{transform:translateY(-16px)}#services .acc.open .body>div{transform:none}}
+.hero{min-height:calc(100vh - 96px)}
+#about{padding-top:140px;font:500 19px/1.55 Inter,sans-serif;color:#55545f}
+#about small{display:block;font:14px "Space Mono",monospace;text-transform:uppercase;color:#111118}
+#about h2{font-family:"Archivo Black",sans-serif;color:#111118;margin:12px 0 24px}
+#about p{max-width:600px;margin-bottom:20px}
+#hello{max-width:none;background:#fff;text-align:center;padding:110px 5vw 90px;font:600 20px/1.6 Inter,sans-serif;color:#55545f}
+#hello small{font:14px "Space Mono",monospace;text-transform:uppercase;letter-spacing:.15em;color:#4f78d1}
+#hello h2{font:clamp(44px,7vw,92px)/1.02 "Archivo Black",sans-serif;color:#111118;max-width:10em;margin:28px auto}#hello em{font-style:normal;color:#4f78d1}
+#hello p{max-width:520px;margin:0 auto}
+.knock{display:inline-block;margin-top:36px;padding:14px 30px;border:2px solid #111118;border-radius:40px;background:#dcff57;color:#111118;text-decoration:none;box-shadow:4px 5px 0 #111118}
+.knock:active{translate:3px 4px;box-shadow:1px 1px 0 #111118}
+.mail{display:block;width:180px;margin:56px auto 0}
+#foot{background:#111118;color:#b9b9c0;text-align:left;font:600 16px/1.6 Inter,sans-serif;padding:80px max(5vw,calc(50% - 600px)) 0;overflow:hidden}
+#foot a{color:inherit;text-decoration:none}#foot a:hover{color:#fff}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:44px}
+#foot img{height:54px}.tag{border-left:4px solid #dcff57;padding-left:14px;margin:24px 0}
+.soc{display:flex;gap:12px}.soc a{width:48px;height:48px;border:1px solid #fff4;border-radius:50%;display:grid;place-items:center}
+.soc svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#foot nav{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:12px;padding:0}
+#foot h3{font:700 14px "Space Mono",monospace;text-transform:uppercase;color:#dcff57;margin-bottom:8px}
+.base{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px;border-top:1px solid #fff2;margin-top:64px;padding-top:28px}
+#foot .base a{border:1px solid #fff4;border-radius:40px;padding:10px 22px}
+.big{text-align:center;font:clamp(90px,20vw,240px)/.75 "Archivo Black",sans-serif;color:#ffffff0a;margin-top:56px;user-select:none}
+.hero h1{font-family:"Archivo Black",sans-serif;color:#4f78d1;font-size:clamp(48px,6.5vw,104px);line-height:1.05}.hero h1 em{font-style:normal;color:#111118}
+.who img{object-fit:contain}
+</style></head><body class="shut">
+<div id="door"><button id="slab" aria-label="Open the door to House of Media">
+<span class="panels"><i></i><i></i></span>
+<span class="plaque"><img src="logo.webp" alt=""><span>Click to come in</span></span>
+<span class="panels"><i></i><i></i></span><span class="knob"></span><span class="half l"><span class="panels"><i></i></span><span class="panels"><i></i></span><span class="knob"></span></span><span class="half r"><span class="panels"><i></i></span><span class="panels"><i></i></span><span class="knob"></span></span></button></div>
+<main id="site" inert>
+<nav><img src="logo.webp" alt="HOMe, The House Of Media"><button id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button><div id="menu"><a href="#about">About</a><a href="#services">Services</a><a href="#work">Work</a><a href="#reviews">Reviews</a><a href="#process">Process</a><a href="#hello">Say hello</a></div></nav>
+<section class="hero"><img class="gal left" src="left-hero.webp" alt=""><div><h1>Your brand deserves a better <em>home</em></h1><p>Social media marketing for brands that want to find their voice and show up consistently.</p></div><img class="gal right" src="right-hero.webp" alt=""></section>
+<section id="about"><small>Who’s home</small><h2>Meet the house</h2><p>We’re Honey and Jheel. Young, ambitious, and still very much building. But what we’re building has always been bigger than a business: brands people actually connect with, remember, and feel something for.</p><p>As founders, we’re learning, experimenting, and growing with every project. We believe the best brands aren’t built by marketing alone, they’re built through stories, emotion, and real human connection. Every account we manage, we treat like a room in our own house.</p></section>
+<section id="services"><h2>What we do</h2><div class="rooms"><div class="acc open"><button aria-expanded="true" aria-controls="r1"><span>01</span><b>Management</b></button><div class="body" id="r1"><div><small>Room One</small><h3>Social Media Management</h3><ul><li>Posting &amp; Scheduling</li><li>Community Engagement</li><li>Daily Account Upkeep</li><li>Caption Writing</li><li>Profile Setup</li><li>Monthly Reports</li></ul></div></div></div><div class="acc"><button aria-expanded="false" aria-controls="r2"><span>02</span><b>Creation</b></button><div class="body" id="r2"><div><small>Room Two</small><h3>Content Creation</h3><ul><li>Reels &amp; Short-Form</li><li>Grid &amp; Feed Design</li><li>Event Coverage</li><li>Brand Mood Boards</li><li>Post Templates</li><li>Photography Direction</li></ul></div></div></div><div class="acc"><button aria-expanded="false" aria-controls="r3"><span>03</span><b>Wedding</b></button><div class="body" id="r3"><div><small>Room Three</small><h3>Wedding Content</h3><ul><li>Wedding Reels</li><li>Same-Day Edits</li><li>Pre-Wedding Content</li><li>Ceremony &amp; Sangeet Coverage</li><li>Behind-the-Scenes Moments</li><li>Couple &amp; Family Stories</li></ul></div></div></div><div class="acc"><button aria-expanded="false" aria-controls="r4"><span>04</span><b>Insight</b></button><div class="body" id="r4"><div><small>Room Four</small><h3>Analytics &amp; Reporting</h3><ul><li>Performance Tracking</li><li>Data-Backed Optimization</li><li>Custom Dashboards</li><li>Trend Analysis</li><li>Monthly Strategy Calls</li><li>Conversion Tracking</li></ul></div></div></div></div></section>
+<section id="work"><h2>The gallery</h2><p>Drag to spin.</p><div id="stage3d"><div id="drum"></div></div><div class="ctl"><button id="prev" aria-label="Previous">‹</button><button id="next" aria-label="Next">›</button></div></section>
+<section id="reviews"><h2>Kind words</h2><div class="track">
+<article class="rev"><blockquote>“Working with HOMe has been such a nice experience! They understood how to make jewellery the main focus without making the content feel repetitive. We've genuinely seen a difference in how our brand looks online.”</blockquote><button class="more" hidden aria-label="Read more of Rishi Jain’s review">Read more</button><div class="who"><img src="client-1.webp" alt=""><div><b>Rishi Jain</b><small>Mohè Jewels</small></div></div></article>
+<article class="rev"><blockquote>“They showcased our power tools beautifully, making technical details look engaging. Some of the products featured were sold out soon after going live! We loved how creatively they brought our brand to life.”</blockquote><button class="more" hidden aria-label="Read more of Dinesh Jain’s review">Read more</button><div class="who"><img src="client-2.webp" alt=""><div><b>Dinesh Jain</b><small>Mercury Power Tools</small></div></div></article>
+<article class="rev"><blockquote>“We've had such a wonderful experience working with these two girls. They are incredibly hardworking, proactive and genuinely take ownership of the brand as if it were their own. Their enthusiasm, creativity and willingness to go the extra mile truly makes a difference. We're so happy to have them as a part of our journey.”</blockquote><button class="more" hidden aria-label="Read more of Tina Motiani’s review">Read more</button><div class="who"><img src="client-3.webp" alt=""><div><b>Tina Motiani</b><small>Skin Hut Apothecary</small></div></div></article>
+<article class="rev"><blockquote>“I really appreciate all the work and effort you guys have put in and have genuinely enjoyed working with you and seeing the page grow!”</blockquote><button class="more" hidden aria-label="Read more of Bhumika Vanigota’s review">Read more</button><div class="who"><img src="client-4.webp" alt=""><div><b>Bhumika Vanigota</b><small>Voski Mini</small></div></div></article>
+<article class="rev"><blockquote>“The faces behind the camera. Always open to ideas and genuinely helpful throughout the process. They make shooting feel natural, comfortable and never forced. They understand our vision and know how to bring it to life. Creative, reliable and genuinely good people to work with.”</blockquote><button class="more" hidden aria-label="Read more of Infinity Constructions’s review">Read more</button><div class="who"><img src="client-5.webp" alt=""><div><b>Infinity Constructions</b><small></small></div></div></article>
+<article class="rev"><blockquote>“Had a wonderful experience working with House of Media! Their creativity, professionalism, and dedication are truly commendable. They understand our brand’s vision and do an excellent job of bringing it to life through engaging content and creative ideas. Their attention to detail and consistent efforts have made a positive difference to our brand’s social media presence. Highly recommended to anyone looking for a creative and reliable social media partner!”</blockquote><button class="more" hidden aria-label="Read more of Lightopia’s review">Read more</button><div class="who"><img src="client-6.webp" alt=""><div><b>Lightopia</b><small>Lighting Hub</small></div></div></article>
+</div><div class="ctl"><button id="rprev" aria-label="Previous review">‹</button><button id="rnext" aria-label="Next review">›</button></div>
+<dialog id="pop" aria-label="Full review"><button class="x" aria-label="Close">×</button><div id="popBody"></div></dialog></section>
+<section id="process"><h2>How we build</h2><p class="sub">A little story in four chapters.</p><ol class="story"><li><span class="pin">1</span><figure><svg viewBox="0 0 240 200" aria-hidden="true" fill="none" stroke="#223660" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><path d="M14 176H226"/><g stroke="#4f78d1" stroke-dasharray="7 8"><path d="M58 176V96L120 46l62 50v80M58 96h124M108 176v-30h24v30"/></g><g class="bob"><circle cx="178" cy="72" r="28" fill="#cfe0ff" fill-opacity=".8"/><path d="m198 93 20 22" stroke-width="9"/><path d="M167 66q5-9 15-9" stroke="#fff"/></g></svg></figure><article><em>First, we get to know you</em><h3>Understand</h3><p>We learn your brand, audience and goals before we make anything. Real research, not guesswork.</p></article></li><li><span class="pin">2</span><figure><svg viewBox="0 0 240 200" aria-hidden="true" fill="none" stroke="#223660" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><path d="M14 176H226"/><path fill="#f4f3ec" d="M58 176V96h124v80z"/><path fill="#4f78d1" d="M46 100 120 40l74 60z"/><path fill="#223660" d="M108 176v-22a12 12 0 0 1 24 0v22z"/><g fill="#cfe0ff"><path d="M74 130v-14a11 11 0 0 1 22 0v14z"/><path d="M144 130v-14a11 11 0 0 1 22 0v14z"/></g><path d="M106 116q3 -5 7 0M127 116q3 -5 7 0M112 125q8 8 16 0" stroke-width="3"/><g fill="#ff9fc4" stroke="none"><circle cx="99" cy="125" r="5"/><circle cx="141" cy="125" r="5"/></g><g class="bob"><path fill="#ffd25a" d="m190 118 26-52 14 7-26 52-16 10z"/><path d="m190 118 14 7"/></g></svg></figure><article><em>Then, up go the walls</em><h3>Create</h3><p>A clear strategy first, then cohesive content that actually holds someone’s attention.</p></article></li><li><span class="pin">3</span><figure><svg viewBox="0 0 240 200" aria-hidden="true" fill="none" stroke="#223660" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><path d="M14 176H226"/><path fill="#f4f3ec" d="M58 176V96h124v80z"/><path fill="#4f78d1" d="M46 100 120 40l74 60z"/><path fill="#223660" d="M108 176v-22a12 12 0 0 1 24 0v22z"/><g fill="#ffd25a"><path d="M74 130v-14a11 11 0 0 1 22 0v14z"/><path d="M144 130v-14a11 11 0 0 1 22 0v14z"/></g><path d="M106 116q3 -5 7 0M127 116q3 -5 7 0M112 125q8 8 16 0" stroke-width="3"/><g fill="#ff9fc4" stroke="none"><circle cx="99" cy="125" r="5"/><circle cx="141" cy="125" r="5"/></g><g class="bob" fill="#ff9fc4"><path d="M44 62c-18-12-18-28-7-28q6 0 7 7q1-7 7-7c11 0 11 16-7 28z"/><path d="M196 46c-12-8-12-19-5-19q4 0 5 5q1-5 5-5c7 0 7 11-5 19z"/></g><g class="bob late"><path fill="#fff" d="M168 58h42v26h-24l-10 10v-10h-8z"/><path d="M179 71h1m9 0h1m9 0h1" stroke-width="5"/></g></svg></figure><article><em>Next, the lights come on</em><h3>Grow</h3><p>Every post and campaign published and pushed toward real, measurable engagement.</p></article></li><li><span class="pin">4</span><figure><svg viewBox="0 0 240 200" aria-hidden="true" fill="none" stroke="#223660" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><path d="M14 176H226"/><path fill="#f4f3ec" d="M58 176V96h124v80z"/><path fill="#4f78d1" d="M46 100 120 40l74 60z"/><path fill="#223660" d="M108 176v-22a12 12 0 0 1 24 0v22z"/><path fill="#4f78d1" d="M142 58V30h20v44z"/><g fill="#ffd25a"><path d="M74 130v-14a11 11 0 0 1 22 0v14z"/><path d="M144 130v-14a11 11 0 0 1 22 0v14z"/></g><path d="M106 116q3 -5 7 0M127 116q3 -5 7 0M112 125q8 8 16 0" stroke-width="3"/><g fill="#ff9fc4" stroke="none"><circle cx="99" cy="125" r="5"/><circle cx="141" cy="125" r="5"/></g><path d="M205 176v-40"/><circle class="bob" cx="205" cy="120" r="24" fill="#8fc77a"/><path d="M34 176v-24"/><circle cx="34" cy="146" r="12" fill="#ff9fc4"/><g class="bob late" fill="#ffd25a"><path d="m68 20 5 12 12 5-12 5-5 12-5-12-12-5 12-5z"/><path d="m196 40 3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/></g></svg></figure><article><em>And it keeps getting better</em><h3>Evolve</h3><p>We analyze results, revisit what’s working, and keep sharpening the approach.</p></article></li></ol></section>
+<section id="hello"><small>Let’s talk</small><h2>Ready to move <em>in?</em></h2><p>Let’s build a content home your brand actually wants to live in.</p><a class="knock" href="mailto:houseofmedia.official@gmail.com">Knock on the door</a>
+<svg class="mail" viewBox="0 0 180 112" aria-hidden="true"><ellipse cx="90" cy="104" rx="72" ry="6" fill="#22366022"/><rect x="3" y="3" width="174" height="94" rx="7" fill="#f6f3ea" stroke="#111118" stroke-width="3"/><path d="M4 7l86 55 86-55" fill="none" stroke="#111118" stroke-width="3"/><circle cx="90" cy="62" r="15" fill="#dcff57" stroke="#111118" stroke-width="3"/></svg></section>
+<footer id="foot"><div class="cols"><div><img src="logo-footer.webp" alt="HOMe, The House Of Media"><p class="tag">Your brand’s new home.</p><div class="soc">
+<a href="https://instagram.com/" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a>
+<a href="https://wa.me/9372866328" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8.5 8.5 0 1 1 8 18.7z"/></svg></a>
+<a href="tel:+919372866328" aria-label="Call"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></a></div></div>
+<nav><h3>Site</h3><a href="#about">About</a><a href="#services">Services</a><a href="#work">Work</a><a href="#reviews">Reviews</a><a href="#process">Process</a><a href="#hello">Contact</a></nav>
+<nav><h3>Policies</h3><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="cookies.html">Cookie Policy</a></nav></div>
+<div class="base"><span>© 2026 HOMe, The House Of Media. All rights reserved.</span><a href="#top">Back to top ↑</a></div><div class="big" aria-hidden="true">HOME</div></footer>
+</main>
+<script>
+const door=document.getElementById('door');
+document.getElementById('slab').onclick=()=>{
+ door.classList.add('open');
+ setTimeout(()=>{door.classList.add('gone');document.body.classList.remove('shut');document.getElementById('site').inert=false},1400);
+};
+const burger=document.getElementById('burger'),menu=document.getElementById('menu');
+const setMenu=o=>{menu.classList.toggle('show',o);burger.setAttribute('aria-expanded',o)};
+burger.onclick=()=>setMenu(!menu.classList.contains('show'));
+menu.onclick=e=>{if(e.target.closest('a'))setMenu(false)};
+addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+addEventListener('click',e=>{if(!menu.contains(e.target)&&!burger.contains(e.target))setMenu(false)});
+const story=document.querySelector('.story');
+story.classList.add('js');
+const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.25});
+[...story.children].forEach(li=>seen.observe(li));
+const draw=()=>{const r=story.getBoundingClientRect();story.style.setProperty('--p',Math.max(0,Math.min(1,(innerHeight*.6-r.top)/r.height)))};
+addEventListener('scroll',draw,{passive:true});addEventListener('resize',draw);draw();
+// Gallery: put portrait files next to this page and list them here (.webp)
+const WORK=['work-1.webp','work-2.webp','work-3.webp','work-4.webp','work-5.webp','work-6.webp','work-7.webp','work-8.webp','work-9.webp','work-10.webp'];
+const stage=document.getElementById('stage3d'),drum=document.getElementById('drum');
+const step=360/WORK.length,colors=['#4f78d1','#223660','#7d9de0','#e58fb0'];
+WORK.forEach((src,i)=>{
+ const s=document.createElement('div');s.className='slide';s.style.background=colors[i%4];s.textContent='Work '+(i+1);
+ const video=/\.(mp4|webm)$/i.test(src),m=document.createElement(video?'video':'img');
+ if(video){m.muted=m.loop=m.playsInline=true;m.preload='metadata';m.setAttribute('aria-label','Project video '+(i+1))}else m.alt='Project '+(i+1);
+ m.onerror=()=>m.remove();m.src=src;s.append(m);drum.append(s);
+});
+let angle=0,target=null,spin=true,drag=null;
+const size=()=>{const w=drum.offsetWidth,r=Math.round((w/2+14)/Math.tan(Math.PI/WORK.length));drum.dataset.r=r;
+ [...drum.children].forEach((s,i)=>s.style.transform=`rotateY(${i*step}deg) translateZ(${r}px)`)};
+(function frame(){
+ if(target!==null){angle+=(target-angle)*.1;if(Math.abs(target-angle)<.1)target=null}
+ else if(spin&&drag===null)angle+=.12;
+ drum.style.transform=`translateZ(-${drum.dataset.r}px) rotateY(${angle}deg)`;
+ requestAnimationFrame(frame);
+})();
+stage.onpointerdown=e=>{drag=e.clientX;target=null;stage.setPointerCapture(e.pointerId)};
+stage.onpointermove=e=>{if(drag!==null){angle+=(e.clientX-drag)*.3;drag=e.clientX}};
+stage.onpointerup=stage.onpointercancel=()=>drag=null;
+const go=d=>target=(Math.round((target??angle)/step)+d)*step;
+document.getElementById('prev').onclick=()=>{go(1)};
+document.getElementById('next').onclick=()=>{go(-1)};
+new IntersectionObserver(([e])=>{drum.querySelectorAll('video').forEach(v=>e.isIntersecting?v.play().catch(()=>{}):v.pause())}).observe(stage);
+addEventListener('resize',size);size();
+const accs=document.querySelectorAll('.acc');
+accs.forEach(a=>a.querySelector('button').onclick=()=>accs.forEach(x=>{const on=x===a;x.classList.toggle('open',on);x.querySelector('button').setAttribute('aria-expanded',on)}));
+// Reviews: to add one, copy an <article class="rev"> block in the page
+const track=document.querySelector('.track'),pop=document.getElementById('pop');
+const fit=()=>track.querySelectorAll('.rev').forEach(c=>{const q=c.querySelector('blockquote');c.querySelector('.more').hidden=q.scrollHeight<=q.clientHeight+1});
+addEventListener('resize',fit);document.fonts.ready.then(fit);fit();
+track.onclick=e=>{const b=e.target.closest('.more');if(!b)return;const c=b.parentElement;
+ document.getElementById('popBody').replaceChildren(c.querySelector('blockquote').cloneNode(true),c.querySelector('.who').cloneNode(true));
+ pop.style.background=getComputedStyle(c).backgroundColor;pop.showModal()};
+pop.onclick=e=>{if(e.target===pop||e.target.closest('.x'))pop.close()};
+const slide=d=>track.scrollBy({left:d*(track.firstElementChild.offsetWidth+28),behavior:'smooth'});
+document.getElementById('rprev').onclick=()=>slide(-1);document.getElementById('rnext').onclick=()=>slide(1);
+</script></body></html>
